@@ -10,7 +10,9 @@ public class Question {
     private List<String> options;
     private String correctAnswer;
 
-    public Question() {}
+    public Question() {
+        options = new ArrayList<>();
+    }
 
     public Question(String questionText, QuestionType type, List<String> options, String correctAnswer) {
         this.questionText = questionText;
