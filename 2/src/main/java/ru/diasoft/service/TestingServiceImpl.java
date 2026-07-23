@@ -112,6 +112,10 @@ public class TestingServiceImpl implements TestingService {
 
     @Override
     public int calculateScore(List<Question> questions, Map<Integer, String> studentAnswers) {
+        if (studentAnswers == null) {
+            return 0;
+        }
+
         int score = 0;
         for (int i = 0; i < questions.size(); i++) {
             Question question = questions.get(i);
@@ -126,6 +130,10 @@ public class TestingServiceImpl implements TestingService {
 
     @Override
     public boolean isPassed(int score, int totalQuestions) {
+        if (totalQuestions == 0) {
+            return false;
+        }
+
         return score >= passingScore;
     }
 }

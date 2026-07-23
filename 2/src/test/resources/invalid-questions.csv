@@ -1,0 +1,4 @@
+What is the capital of France?,MULTIPLE_CHOICE,Paris,London,Berlin,Madrid,Paris
+Invalid line without proper format
+,,
+What is 2 + 2?,INVALID_TYPE,3,4,5,6,4
