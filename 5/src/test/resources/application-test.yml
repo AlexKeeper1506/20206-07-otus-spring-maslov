@@ -1,0 +1,12 @@
+spring:
+  shell:
+    interactive:
+      enabled: false
+  main:
+    allow-circular-references: true
+
+app:
+  questions:
+    file-path: questions/questions.csv
+  testing:
+    passing-score: 3
