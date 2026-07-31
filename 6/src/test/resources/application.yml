@@ -1,0 +1,18 @@
+spring:
+  shell:
+    interactive:
+      enabled: false
+  datasource:
+    hikari:
+      schema: library
+  flyway:
+    enabled: true
+    schemas: library
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 1
+    placeholders:
+      schema: library
+  sql:
+    init:
+      mode: never

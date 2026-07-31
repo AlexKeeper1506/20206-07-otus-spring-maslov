@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/dev_database
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    enabled: true
+    schemas: library
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 1
+    placeholders:
+      schema: library
+  sql:
+    init:
+      mode: never
+  shell:
+    interactive:
+      enabled: true
+    history:
+      name: library-shell.log
+
+logging:
+  level:
+    org.flywaydb: DEBUG
