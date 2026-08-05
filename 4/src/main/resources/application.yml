@@ -1,0 +1,19 @@
+spring:
+  messages:
+    basename: i18n/messages
+    encoding: UTF-8
+  banner:
+    location: classpath:banner.txt
+  output:
+    ansi:
+      enabled: always
+
+app:
+  questions:
+    file-path: questions/questions_en.csv
+  testing:
+    passing-score: 3
+    locale: ru
+
+server:
+  port: 8080

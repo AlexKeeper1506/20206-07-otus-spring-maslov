@@ -1,0 +1,6 @@
+app:
+  questions:
+    file-path: questions/questions_en.csv
+  testing:
+    passing-score: 3
+    locale: en
