@@ -1,0 +1,5 @@
+.idea/
+target/
+data/
+library-shell.log
+spring-shell.log

@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: caterpillar-to-butterfly-transformation
+  integration:
+    poller:
+      fixed-delay: 1000
+      max-messages-per-poll: 10
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+    ru.diasoft.transformation: DEBUG
+    org.springframework.integration: INFO
+
+app:
+  transformation:
+    metamorphosis-duration: 2000
+    chrysalis-size-multiplier: 1.2
+    wingspan-multiplier: 5.0
+    async-timeout: 30
+    aggregation-batch-size: 3
+    min-age: 0
+    min-weight: 0.1
+    require-healthy: true
