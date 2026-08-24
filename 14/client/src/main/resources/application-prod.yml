@@ -1,0 +1,18 @@
+spring:
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+server:
+  port: ${SERVER_PORT:8080}
+
+logging:
+  level:
+    root: INFO
+    ru.diasoft.library: INFO
+
+library-app:
+  url: ${LIBRARY_APP_URL}
+  user: ${USER_LOGIN:viewer}
+  password: ${USER_PASSWORD:viewer123}
