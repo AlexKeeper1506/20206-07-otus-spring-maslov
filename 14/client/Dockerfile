@@ -13,4 +13,4 @@ COPY --from=builder /opt/application/dependencies/ ./
 COPY --from=builder /opt/application/snapshot-dependencies/ ./
 COPY --from=builder /opt/application/application/ ./
 
-ENTRYPOINT ["java", "-Dspring.profiles.active=prod", "org.springframework.boot.loader.launch.PropertiesLauncher"]
+ENTRYPOINT ["java", "org.springframework.boot.loader.launch.PropertiesLauncher"]

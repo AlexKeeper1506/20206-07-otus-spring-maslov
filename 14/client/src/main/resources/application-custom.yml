@@ -1,4 +1,8 @@
 spring:
+  kafka:
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
   jackson:
     serialization:
       write-dates-as-timestamps: false
@@ -14,5 +18,5 @@ logging:
 
 library-app:
   url: ${LIBRARY_APP_URL}
-  user: ${USER_LOGIN:viewer}
-  password: ${USER_PASSWORD:viewer123}
+  user: ${USER_LOGIN}
+  password: ${USER_PASSWORD}

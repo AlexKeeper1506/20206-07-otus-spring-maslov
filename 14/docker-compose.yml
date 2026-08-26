@@ -13,6 +13,8 @@ services:
       server:
         condition: service_healthy
     restart: always
+    networks:
+      - kafka-network
 
   server:
     container_name: library-app
@@ -26,3 +28,10 @@ services:
       timeout: 10s
       retries: 5
       start_period: 30s
+    networks:
+      - kafka-network
+      
+networks:
+  kafka-network:
+    external: true
+    name: kafka-network

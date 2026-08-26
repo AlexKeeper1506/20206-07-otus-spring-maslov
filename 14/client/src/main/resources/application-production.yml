@@ -1,0 +1,8 @@
+spring:
+  kafka:
+    bootstrap-servers: kafka1:19092,kafka2:19093,kafka3:19094
+
+library-app:
+  url: ${LIBRARY_APP_URL}
+  user: ${USER_LOGIN:viewer}
+  password: ${USER_PASSWORD:viewer123}

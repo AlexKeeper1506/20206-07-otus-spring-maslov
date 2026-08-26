@@ -1,0 +1,9 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092,localhost:9093,localhost:9094
+
+logging:
+  level:
+    ru.diasoft.library: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.security.web: TRACE

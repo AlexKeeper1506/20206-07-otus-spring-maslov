@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: client-service
+  profiles:
+    active: "prod"
+    group:
+      prod:
+        - "custom"
+        - "production"
+      dev:
+        - "custom"
+        - "development"
