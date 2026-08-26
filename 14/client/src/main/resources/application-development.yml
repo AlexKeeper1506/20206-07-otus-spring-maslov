@@ -1,15 +1,12 @@
 spring:
-  jackson:
-    serialization:
-      write-dates-as-timestamps: false
-    default-property-inclusion: non_null
+  kafka:
+    bootstrap-servers: localhost:9092,localhost:9093,localhost:9094
 
 server:
   port: 8085
 
 logging:
   level:
-    root: INFO
     ru.diasoft.library: DEBUG
 
 library-app:

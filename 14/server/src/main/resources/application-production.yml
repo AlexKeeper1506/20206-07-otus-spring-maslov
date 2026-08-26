@@ -1,0 +1,9 @@
+spring:
+  kafka:
+    bootstrap-servers: kafka1:19092,kafka2:19093,kafka3:19094
+
+logging:
+  level:
+    ru.diasoft.library: INFO
+    org.springframework.security: INFO
+    org.springframework.security.web: INFO

@@ -1,69 +1,12 @@
 spring:
-  datasource:
-    url: jdbc:h2:file:./data/library;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
-    username: sa
-    password:
-    driver-class-name: org.h2.Driver
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
-  jpa:
-    hibernate:
-      ddl-auto: none
-    show-sql: true
-    properties:
-      hibernate:
-        format_sql: true
-  sql:
-    init:
-      mode: always
-      schema-locations: classpath:schema.sql
-      data-locations: classpath:data.sql
-  jackson:
-    serialization:
-      write-dates-as-timestamps: false
-    default-property-inclusion: non_null
-  thymeleaf:
-    prefix: classpath:/templates/
-    suffix: .html
-    cache: false
-    mode: HTML
-
-jwt:
-  secret: "dGhpcy1pcy1hLXZlcnktc2VjdXJlLXNlY3JldC1rZXktZm9yLWp3dC10b2tlbnMtMjAyNC1saWJyYXJ5LWFwcC1wcm9qZWN0"
-  expiration: 86400000  # 24 hours in milliseconds
-  issuer: "library-app"
-
-server:
-  port: 8080
-
-logging:
-  level:
-    root: INFO
-    ru.diasoft.library: DEBUG
-    org.springframework.security: DEBUG
-    org.springframework.security.web: TRACE
-  file:
-    name: ./logs/library-app.log
-    logback:
-      rollingpolicy:
-        max-file-size: 10MB
-        max-history: 30
-        total-size-cap: 1GB
-
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health,metrics,logfile
-  endpoint:
-    health:
-      show-details: when-authorized
-      roles: ADMIN
-      probes:
-        enabled: true
-    metrics:
-      enabled: true
-    logfile:
-      external-file: ./logs/library-app.log
+  application:
+    name: server-service
+  profiles:
+    active: "prod"
+    group:
+      prod:
+        - "custom"
+        - "production"
+      dev:
+        - "custom"
+        - "development"
