@@ -10,6 +10,8 @@ import ru.diasoft.library.dto.general.BookDto;
 import ru.diasoft.library.dto.request.HttpRequest;
 import ru.diasoft.library.dto.response.AuthorResponse;
 import ru.diasoft.library.dto.response.BookResponse;
+import ru.diasoft.library.exception.ExternalLibraryServiceException;
+import ru.diasoft.library.exception.ServiceUnavailableException;
 
 import java.util.AbstractMap;
 import java.util.List;
@@ -44,9 +46,7 @@ public class ViewerServiceImpl implements ViewerService {
                 .responseType(new ParameterizedTypeReference<List<BookResponse>>() {})
                 .build();
 
-        List<BookResponse> books = httpClientHelper.call(httpRequest);
-        logger.info("Books are successfully fetched");
-
+        List<BookResponse> books = callLibraryService(httpRequest);
         return books.stream()
                 .flatMap(book -> book.getAuthors().stream()
                         .map(author -> new AbstractMap.SimpleEntry<>(author, book)))
@@ -69,10 +69,20 @@ public class ViewerServiceImpl implements ViewerService {
                 .responseType(AuthorDto.class)
                 .build();
 
-        AuthorDto author = httpClientHelper.call(httpRequest);
+        AuthorDto author = callLibraryService(httpRequest);
         logger.info("Author has been successfully created");
 
         return author;
+    }
+
+    private <R> R callLibraryService(HttpRequest httpRequest) {
+        try {
+            return httpClientHelper.call(httpRequest);
+        } catch (ServiceUnavailableException serviceUnavailableException) {
+            String errorMessage = "External library service is unavailable";
+            logger.error(errorMessage);
+            throw new ExternalLibraryServiceException(errorMessage, serviceUnavailableException);
+        }
     }
 
     private String booksUrl() {

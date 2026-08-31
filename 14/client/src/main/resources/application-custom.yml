@@ -1,3 +1,16 @@
+resilience4j:
+  circuitbreaker:
+    instances:
+      externalService:
+        slidingWindowSize: 20
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 15s
+        failureRateThreshold: 50
+        ignoreExceptions:
+          - ru.diasoft.library.exception.ForbiddenOperationException
+
 spring:
   kafka:
     producer:
