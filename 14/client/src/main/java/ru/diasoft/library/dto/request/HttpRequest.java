@@ -85,7 +85,10 @@ public final class HttpRequest {
         }
 
         public HttpRequestBuilder auth(String token) {
-            headers.set("Authorization", "Bearer " + token);
+            if (token != null) {
+                headers.set("Authorization", "Bearer " + token);
+            }
+
             return this;
         }
 
